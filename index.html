@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心灵的孤僻 · xlgp — 把细碎的问题，做成趁手的工具</title>
+  <meta name="description" content="xlgp（心灵的孤僻）的个人作品集：戏曲字幕、闲窗、M3U8 抓取助手、戏曲字幕唱词制作、视频事件处理器等开源项目。">
+  <meta name="author" content="xlgp">
+  <meta name="theme-color" content="#f4efe6">
+  <meta property="og:title" content="心灵的孤僻 · xlgp — 个人作品集">
+  <meta property="og:description" content="浏览器扩展、音视频小工具，以及一套完整的戏曲字幕工具链。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c4482f'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23fff7ec' font-family='Songti SC,SimSun,serif'%3E%E5%AD%A4%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove("no-js");
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("xlgp-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) root.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/projects.css">
+  <link rel="stylesheet" href="assets/sections.css">
+</head>
+<body>
+  <div class="top-anchor" id="top" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- 图标符号 -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5a.7.7 0 0 0-.9-.85A9.5 9.5 0 1 0 21.35 15a.7.7 0 0 0-.85-.9Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stream" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/><circle cx="18" cy="17" r="2"/></symbol>
+  </svg>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="xlgp 首页">
+        <span class="brand-name">xlgp</span>
+        <span class="brand-seal" aria-hidden="true">孤</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#projects" data-nav="projects">项目</a>
+        <a href="#xiqu" data-nav="xiqu">戏曲字幕</a>
+        <a href="#about" data-nav="about">关于</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-link" href="https://github.com/xlgp" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <a class="nav-link" href="https://gitee.com/xlgp" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色模式" title="切换深浅主题">
+          <svg class="ico icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ico icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="ico icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="ico icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+      <span class="mobile-label">导航</span>
+      <a href="#projects">项目 <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <a href="#xiqu">戏曲字幕 <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <a href="#about">关于 <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+      <span class="mobile-sep" aria-hidden="true"></span>
+      <span class="mobile-label">找到我</span>
+      <a href="https://github.com/xlgp" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a href="https://gitee.com/xlgp" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer">戏曲字幕服务中心 <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 首屏 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal><span class="eyebrow-dot" aria-hidden="true"></span>心灵的孤僻 · xlgp / 个人作品集</p>
+          <h1 id="hero-title" data-reveal style="--delay: 60ms">把细碎的问题，<br>做成<span class="brush">趁手</span>的工具。</h1>
+          <p class="hero-lead" data-reveal style="--delay: 120ms">你好，我是<strong>心灵的孤僻</strong>（<strong>xlgp</strong>）。我做浏览器扩展、音视频小工具，也做一套完整的<strong>戏曲字幕</strong>工具链——从一张安静的新标签页，到直播间里准时出现的唱词。</p>
+          <div class="hero-actions" data-reveal style="--delay: 180ms">
+            <a class="btn btn-ink" href="#projects">看看项目 <svg class="ico ico-down" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+            <a class="btn btn-ghost" href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer"><span class="btn-dot" aria-hidden="true"></span>戏曲字幕服务中心 <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+          <ul class="hero-meta" aria-label="关注方向" data-reveal style="--delay: 240ms">
+            <li>Chrome MV3</li>
+            <li>Vue 3 / TypeScript</li>
+            <li>Android</li>
+            <li>LRC 唱词</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" data-reveal style="--delay: 160ms">
+          <div class="stage-glow" aria-hidden="true"></div>
+
+          <!-- 闲窗功能预览 -->
+          <div class="showcase-window" role="img" aria-label="闲窗新标签页预览：大字号时钟、搜索框和当日诗词，背景是日出时分的远山">
+            <div class="window-bar" aria-hidden="true">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="window-title">闲窗 · 新标签页</span>
+              <span class="live-chip"><i></i>实时预览</span>
+            </div>
+            <div class="window-scene" aria-hidden="true">
+              <span class="scene-sun"></span>
+              <span class="scene-cloud c1"></span>
+              <span class="scene-cloud c2"></span>
+              <svg class="scene-mountains" viewBox="0 0 640 260" preserveAspectRatio="none">
+                <path d="M0 220 C70 180 110 196 170 160 C230 124 270 170 330 142 C380 118 420 150 470 128 C530 102 580 150 640 118 L640 260 L0 260Z" fill="rgba(35,62,54,.26)"/>
+                <path d="M0 238 C80 210 150 224 220 200 C290 176 340 212 420 190 C500 168 560 200 640 178 L640 260 L0 260Z" fill="rgba(27,47,41,.46)"/>
+              </svg>
+              <div class="window-content">
+                <span class="scene-note">偷得浮生半日闲</span>
+                <div class="w-time" id="liveClock">14:26:08</div>
+                <div class="w-date" id="liveDate">2026年12月31日 星期四</div>
+                <div class="w-search">
+                  <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+                  <span>搜索，或输入网址</span>
+                  <span class="w-engines"><i></i><i></i><i></i></span>
+                </div>
+                <p class="w-poem">“行到水穷处，坐看云起时。”<span>王维 ·《终南别业》</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 悬浮卡片 -->
+          <div class="float-card float-m3u8" aria-hidden="true">
+            <span class="f-m3u8-mark"><svg class="ico"><use href="#i-stream"/></svg></span>
+            <div>
+              <strong>M3U8 抓取助手</strong>
+              <span class="float-sub">已捕获 3 条流地址</span>
+            </div>
+          </div>
+
+          <div class="float-card float-xiqiu" aria-hidden="true">
+            <span class="f-icon"><img src="assets/xiquzimu-logo.png" alt="" width="36" height="36"></span>
+            <div>
+              <strong>戏曲字幕</strong>
+              <span class="float-sub">唱词已同步 · 直播中</span>
+            </div>
+            <span class="f-pulse"></span>
+          </div>
+
+          <div class="hero-seal" aria-hidden="true">
+            <span>孤</span><span>僻</span><small>XLGP</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-footnote" data-reveal>
+        <span class="scroll-hint">向下，看看我在做什么 <span class="scroll-line" aria-hidden="true"></span></span>
+        <div class="social-inline">
+          <a href="https://github.com/xlgp" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a href="https://gitee.com/xlgp" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据概览 -->
+    <section class="stats" aria-label="作品概览">
+      <div class="container stats-grid">
+        <div class="stat">
+          <div class="stat-value">04<small>EXT</small></div>
+          <p>款 Chrome 扩展</p>
+        </div>
+        <div class="stat">
+          <div class="stat-value">645<small>LRC</small></div>
+          <p>份戏曲唱词文件</p>
+        </div>
+        <div class="stat">
+          <div class="stat-value">09<small>GENRE</small></div>
+          <p>类剧种与曲目</p>
+        </div>
+        <div class="stat">
+          <div class="stat-value">01<small>CHAIN</small></div>
+          <p>套戏曲字幕工具链</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目 -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker"><span>01</span> SELECTED WORKS</p>
+            <h2 class="section-title" id="projects-title">做过的东西</h2>
+          </div>
+          <p class="section-intro">从浏览器的新标签页，到直播间的字幕条；从抓流、多屏播放到唱词打轴，这些项目大多源于一个具体的小需求，然后一点点做成顺手的样子。</p>
+        </header>
+
+        <div class="filter-row" data-reveal>
+          <div class="filters" role="group" aria-label="按类别筛选项目">
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>7</span></button>
+            <button class="filter" type="button" data-filter="opera" aria-pressed="false">戏曲字幕 <span>4</span></button>
+            <button class="filter" type="button" data-filter="browser" aria-pressed="false">浏览器扩展 <span>4</span></button>
+          </div>
+          <p class="filter-result" id="filterResult" aria-live="polite">显示 7 个项目</p>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+
+          <!-- 01 戏曲字幕 -->
+          <article class="project project--feature" data-categories="opera" data-reveal>
+            <div class="project-visual visual-opera" aria-hidden="true">
+              <span class="opera-glyph">戏</span>
+              <span class="opera-rings"></span>
+              <div class="phone">
+                <span class="phone-notch"></span>
+                <div class="phone-top">
+                  <span class="phone-brand"><img src="assets/xiquzimu-logo.png" alt="" width="16" height="16">戏曲字幕</span>
+                  <span class="phone-live">直播中</span>
+                </div>
+                <div class="phone-song">
+                  <span>黄梅戏 ·《女驸马》</span>
+                  <strong>为救李郎离家园</strong>
+                  <small>谁料皇榜中状元</small>
+                </div>
+                <div class="phone-wave">
+                  <i style="--h: 28%"></i><i style="--h: 48%"></i><i style="--h: 66%"></i><i style="--h: 40%"></i><i style="--h: 82%"></i><i style="--h: 56%"></i><i style="--h: 34%"></i><i style="--h: 70%"></i><i style="--h: 92%"></i><i style="--h: 52%"></i><i style="--h: 38%"></i><i style="--h: 76%"></i><i style="--h: 60%"></i><i style="--h: 44%"></i><i style="--h: 84%"></i><i style="--h: 36%"></i>
+                </div>
+                <div class="phone-toast"><b>✓</b> 唱词已自动发送</div>
+              </div>
+              <div class="opera-stat">
+                <span>唱词库</span>
+                <strong>645</strong>
+                <small>份 LRC 唱词已收录</small>
+              </div>
+              <span class="opera-caption">XiQuZiMu · 直播自动发送字幕</span>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-index">01 / 07</span>
+                <div class="project-tags">
+                  <span class="tag tag--opera">戏曲字幕</span>
+                  <span class="tag">Android · 直播工具</span>
+                </div>
+              </div>
+              <h3><img class="project-logo" src="assets/xiquzimu-logo.png" alt="" width="42" height="42">戏曲字幕 <small>XiQuZiMu</small></h3>
+              <p class="project-desc">一款为戏曲直播设计的自动发送字幕软件。主播或字幕员选择唱段后，App 会按唱词时间自动把字幕发送到直播间，让观众在听戏的同时看见唱词；配套的服务中心提供下载、使用说明与常见问题指引。</p>
+              <ul class="project-points">
+                <li>适配抖音、抖音火山版、抖音极速版与微信视频号，支持 Android 与鸿蒙 3.0</li>
+                <li>唱段按剧种组织，自动发送唱词，也可手动微调时间</li>
+                <li>配套官网汇集 App 下载、无障碍服务教程、日志与唱词制作入口</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-primary" href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer">访问服务中心 <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://xiquzimu-doc.pages.dev/download" target="_blank" rel="noopener noreferrer">下载 App <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 闲窗 -->
+          <article class="project project--wide" data-categories="browser" data-reveal>
+            <div class="project-visual visual-xtab" aria-hidden="true">
+              <div class="xtab-frame">
+                <div class="xtab-bar">
+                  <span class="xtab-dots"><i></i><i></i><i></i></span>
+                  <span class="xtab-url">新标签页</span>
+                  <span class="xtab-brandmini">闲窗</span>
+                </div>
+                <div class="xtab-sky">
+                  <span class="xtab-sun"></span>
+                  <svg class="xtab-mountains" viewBox="0 0 640 180" preserveAspectRatio="none">
+                    <path d="M0 150 C80 120 130 132 190 108 C250 84 300 124 370 104 C440 84 500 112 570 92 C600 84 620 92 640 82 L640 180 L0 180Z" fill="rgba(31,70,58,.16)"/>
+                    <path d="M0 164 C90 146 150 158 230 142 C310 126 370 154 450 140 C530 126 590 146 640 134 L640 180 L0 180Z" fill="rgba(31,70,58,.28)"/>
+                  </svg>
+                  <div class="xtab-content">
+                    <span class="xtab-kicker">偷得浮生半日闲</span>
+                    <strong class="xtab-clock">14:26</strong>
+                    <span class="xtab-date">12 月 31 日 · 星期四</span>
+                    <span class="xtab-search"><svg class="ico"><use href="#i-search"/></svg>搜索，或输入网址</span>
+                    <p class="xtab-poem">行到水穷处，坐看云起时。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-index">02 / 07</span>
+                <div class="project-tags">
+                  <span class="tag tag--browser">浏览器扩展</span>
+                  <span class="tag">Chrome MV3</span>
+                </div>
+              </div>
+              <h3>闲窗 <small>xtab</small></h3>
+              <p class="project-desc">一个静心向的 Chrome 新标签页。秒级时钟、实时天气、当日诗词、农历干支、东升西落的日月与轮换壁纸，开页即获片刻安宁。</p>
+              <div class="project-chips">
+                <span>原生 JS · 零构建</span>
+                <span>昼夜天空</span>
+                <span>天气粒子</span>
+                <span>多引擎搜索</span>
+              </div>
+              <div class="project-links">
+                <a class="link-primary" href="https://xlgptab.pages.dev/" target="_blank" rel="noopener noreferrer">在线浏览 <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://github.com/xlgp/xtab" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://gitee.com/xlgp/xtab" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 M3U8 抓取助手 -->
+          <article class="project project--narrow" data-categories="browser" data-reveal>
+            <div class="project-visual visual-m3u8" aria-hidden="true">
+              <div class="m3u8-top">
+                <span class="m3u8-live"><i></i>正在监听网络请求</span>
+                <span class="m3u8-count">已捕获 03 条</span>
+              </div>
+              <div class="m3u8-grid">
+                <div class="m3u8-tile m3u8-main">
+                  <span class="m3u8-tag">master.m3u8</span>
+                  <span class="m3u8-play"><svg class="ico"><use href="#i-play"/></svg></span>
+                  <span class="m3u8-progress"><i></i></span>
+                </div>
+                <div class="m3u8-tile">
+                  <span class="m3u8-play sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                </div>
+                <div class="m3u8-tile">
+                  <span class="m3u8-play sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                </div>
+              </div>
+              <div class="m3u8-url">
+                <span class="m3u8-dot"></span>
+                <span class="m3u8-urltext">/live/…/index.m3u8</span>
+                <span class="m3u8-copy">复制</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-index">03 / 07</span>
+                <div class="project-tags">
+                  <span class="tag tag--browser">浏览器扩展</span>
+                  <span class="tag">m3u8-extensions</span>
+                </div>
+              </div>
+              <h3>M3U8 抓取助手</h3>
+              <p class="project-desc">自动捕获网页请求中的 M3U8 流地址，在内置 hls.js 与 DPlayer 的独立多屏播放器里直接播放；链接保存在本地，不经过第三方解析服务。</p>
+              <div class="project-chips">
+                <span>横竖屏多屏</span>
+                <span>hls.js + DPlayer</span>
+                <span>本地存储</span>
+                <span>并发调度</span>
+              </div>
+              <div class="project-links">
+                <a class="link-primary" href="https://github.com/xlgp/m3u8-extensions" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://gitee.com/xlgp/m3u8-extensions" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 戏曲字幕唱词制作 -->
+          <article class="project project--narrow" data-categories="opera" data-reveal>
+            <div class="project-visual visual-builder" aria-hidden="true">
+              <div class="builder-badge"><span>✓</span> LRC 已生成</div>
+              <div class="builder-sheet">
+                <div class="builder-head">
+                  <span><i></i><i></i><i></i></span>
+                  <span>女驸马-为救李郎.lrc</span>
+                </div>
+                <div class="builder-line">
+                  <span class="t">00:19.00</span>
+                  <span>为救李郎离家园</span>
+                </div>
+                <div class="builder-line is-current">
+                  <span class="t">00:23.89</span>
+                  <span>谁料皇榜中状元<i class="builder-caret"></i></span>
+                </div>
+                <div class="builder-line">
+                  <span class="t">00:33.64</span>
+                  <span>中状元着红袍</span>
+                </div>
+                <div class="builder-line dim">
+                  <span class="t">00:36.16</span>
+                  <span>帽插宫花好新鲜</span>
+                </div>
+                <div class="builder-foot">
+                  <span>剧种 黄梅戏 · 剧目 女驸马</span>
+                  <span class="lrc-pill">LRC</span>
+                </div>
+              </div>
+              <span class="builder-play"><svg class="ico"><use href="#i-play"/></svg></span>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-index">04 / 07</span>
+                <div class="project-tags">
+                  <span class="tag tag--opera">戏曲字幕</span>
+                  <span class="tag">opera-lyrics-builder</span>
+                </div>
+              </div>
+              <h3>戏曲字幕唱词制作</h3>
+              <p class="project-desc">在浏览器里播放本地或网络音视频，跟着画面打时间点、录入唱词，生成结构完整的 LRC 文件；支持填写剧种、剧目、选段、版本、时差与关键词，并可预览字幕、一键复制。</p>
+              <div class="project-chips">
+                <span>Vue 3 + TypeScript</span>
+                <span>音视频打轴</span>
+                <span>预览字幕</span>
+                <span>LRC 导出</span>
+              </div>
+              <div class="project-links">
+                <a class="link-primary" href="https://xlgp.github.io/opera-lyrics-builder/" target="_blank" rel="noopener noreferrer">在线使用 <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://github.com/xlgp/opera-lyrics-builder" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://gitee.com/xlgp/opera-lyrics-builder" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 戏曲字幕提取插件 -->
+          <article class="project project--wide" data-categories="opera browser" data-reveal>
+            <div class="project-visual visual-extract" aria-hidden="true">
+              <div class="ext-browser">
+                <div class="ext-bar">
+                  <span class="ext-dots"><i></i><i></i><i></i></span>
+                  <span class="ext-addr">正在播放 · 戏曲视频</span>
+                  <span class="ext-plug">幕</span>
+                </div>
+                <div class="ext-video">
+                  <span class="ext-spot sp1"></span>
+                  <span class="ext-spot sp2"></span>
+                  <span class="ext-glyph">戏</span>
+                  <span class="ext-time">01:42</span>
+                  <span class="ext-caption">在网页视频上，边看边打轴</span>
+                </div>
+              </div>
+              <div class="ext-panel">
+                <div class="ext-panel-head"><span>提取戏曲伴奏时间</span><i>×</i></div>
+                <div class="ext-tabs"><span class="on">功能</span><span>配置</span></div>
+                <div class="ext-field">
+                  <label>剧种</label>
+                  <span class="fake-input">黄梅戏</span>
+                </div>
+                <div class="ext-row">
+                  <div class="ext-field">
+                    <label>剧目</label>
+                    <span class="fake-input">女驸马</span>
+                  </div>
+                  <div class="ext-field">
+                    <label>选段</label>
+                    <span class="fake-input">为救李郎</span>
+                  </div>
+                </div>
+                <div class="ext-text">
+                  <b>+ 添加时间</b>
+                  00:19.00 为救李郎离家园<br>
+                  00:23.89 谁料皇榜中状元
+                </div>
+                <div class="ext-btn">复制唱词</div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-index">05 / 07</span>
+                <div class="project-tags">
+                  <span class="tag tag--opera">戏曲字幕</span>
+                  <span class="tag tag--browser">浏览器扩展</span>
+                  <span class="tag">XiquZimuExtensions</span>
+                </div>
+              </div>
+              <h3>戏曲字幕提取插件</h3>
+              <p class="project-desc">一款在网页视频上边看边打轴的 Chrome 插件。播放网页里的戏曲视频时唤起悬浮工作层，一键记录当前播放时间，把唱词整理成可复制的 LRC；可填写剧种、剧目、选段、版本、时差与关键词，也能回到某一行的时间点试听。</p>
+              <div class="project-chips">
+                <span>网页视频打轴</span>
+                <span>一键复制唱词</span>
+                <span>按行回到时间点</span>
+                <span>Vue 3 + Element Plus</span>
+              </div>
+              <div class="project-links">
+                <a class="link-primary" href="https://gitee.com/xlgp/XiquZimuExtensions/releases" target="_blank" rel="noopener noreferrer">下载插件 <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://gitee.com/xlgp/XiquZimuExtensions" target="_blank" rel="noopener noreferrer">源码 · Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 戏曲唱词库 -->
+          <article class="project project--wide" data-categories="opera" data-reveal>
+            <div class="project-visual visual-lyrics" aria-hidden="true">
+              <div class="lyrics-big">
+                <span class="lyrics-tag">OPERA LYRICS</span>
+                <strong>645</strong>
+                <small>份 LRC 唱词</small>
+                <div class="lyrics-chips">
+                  <span>黄梅戏 531</span>
+                  <span>歌曲 73</span>
+                  <span>黄梅歌 26</span>
+                  <span>越剧</span>
+                  <span>京剧</span>
+                </div>
+              </div>
+              <div class="lyrics-stack">
+                <div class="lrc-card card-a">
+                  <span>黄梅戏 ·《女驸马》</span>
+                  <strong>为救李郎离家园</strong>
+                  <code>[00:19.00] 为救李郎离家园</code>
+                </div>
+                <div class="lrc-card card-b">
+                  <span>越剧 ·《红楼梦》</span>
+                  <strong>天上掉下个林妹妹</strong>
+                  <code>[00:01.02] 天上掉下个林妹妹</code>
+                </div>
+                <div class="lrc-card card-c">
+                  <span>歌曲 · 经典唱段</span>
+                  <strong>一半疯了一半算了</strong>
+                  <code>LRC · 统一元信息格式</code>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-index">06 / 07</span>
+                <div class="project-tags">
+                  <span class="tag tag--opera">戏曲字幕</span>
+                  <span class="tag">opera-lyrics</span>
+                </div>
+              </div>
+              <h3>戏曲唱词库</h3>
+              <p class="project-desc">以 LRC 格式整理保存的戏曲唱词库，覆盖黄梅戏、越剧、京剧、歌曲、黄梅歌、小曲、当涂民歌、花鼓戏、锡剧 9 个分类，共 645 份唱词文件。统一记录剧种、剧目、版本、时差、关键词等元信息，并同步托管在 GitHub、Gitee 与 GitLab。</p>
+              <div class="project-chips">
+                <span>645 份 LRC</span>
+                <span>9 个分类</span>
+                <span>黄梅戏 531</span>
+                <span>标准元信息</span>
+              </div>
+              <div class="project-links">
+                <a class="link-primary" href="https://github.com/xlgp/opera-lyrics" target="_blank" rel="noopener noreferrer">浏览唱词库 <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://gitee.com/xlgp/opera-lyrics" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://gitlab.com/xlgp/opera-lyrics" target="_blank" rel="noopener noreferrer">GitLab <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 07 视频事件处理器 -->
+          <article class="project project--narrow" data-categories="browser" data-reveal>
+            <div class="project-visual visual-webvideo" aria-hidden="true">
+              <div class="wv-frame">
+                <div class="wv-bg"></div>
+                <span class="wv-chip"><i></i>方向键控制已开启</span>
+                <div class="wv-inner">
+                  <svg class="ico"><use href="#i-play"/></svg>
+                </div>
+                <div class="wv-keys">
+                  <kbd class="arrow">←</kbd>
+                  <kbd>−5s</kbd>
+                  <span>快退 / 快进</span>
+                  <kbd>+5s</kbd>
+                  <kbd class="arrow">→</kbd>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-index">07 / 07</span>
+                <div class="project-tags">
+                  <span class="tag tag--browser">浏览器扩展</span>
+                  <span class="tag">webvideoextensions</span>
+                </div>
+              </div>
+              <h3>视频事件处理器</h3>
+              <p class="project-desc">为没有原生快进 / 快退功能的视频网站补上方向键控制，并把当前帧模糊后作为视频背景。步长 1–60 秒可调，开关与设置通过 chrome.storage.local 实时同步，无需构建、没有第三方依赖。</p>
+              <div class="project-chips">
+                <span>方向键快进</span>
+                <span>Canvas 抽帧</span>
+                <span>模糊背景</span>
+                <span>Alt + S / Alt + B</span>
+              </div>
+              <div class="project-links">
+                <a class="link-primary" href="https://gitee.com/xlgp/webvideoextensions" target="_blank" rel="noopener noreferrer">Gitee 源码 <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- 戏曲字幕生态 -->
+    <section class="ecosystem" id="xiqu" aria-labelledby="xiqu-title">
+      <div class="container">
+        <header class="eco-head" data-reveal>
+          <p class="section-kicker"><span>02</span> XIQU ZIMU ECOSYSTEM</p>
+          <div class="eco-title-row">
+            <h2 id="xiqu-title">让一句唱词，<br><em>准时出现。</em></h2>
+            <p>戏曲字幕是一套为戏曲直播与网页观看场景打造的开源工具链：从唱词制作、内容沉淀，到直播自动发送与服务中心，让听戏的人看得见唱词，也让唱戏的人多一种表达方式。</p>
+          </div>
+        </header>
+
+        <ol class="eco-flow" data-reveal>
+          <li class="eco-step">
+            <div class="eco-step-top">
+              <span class="step-no">01</span>
+              <span class="step-phase">制作</span>
+            </div>
+            <h3>唱词制作工具</h3>
+            <p>导入音视频，跟着画面打时间点、录入唱词，生成带元信息的 LRC，并可预览与复制。</p>
+            <a href="https://xlgp.github.io/opera-lyrics-builder/" target="_blank" rel="noopener noreferrer">在线制作 <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </li>
+          <li class="eco-step">
+            <div class="eco-step-top">
+              <span class="step-no">02</span>
+              <span class="step-phase">沉淀</span>
+            </div>
+            <h3>戏曲唱词库</h3>
+            <p>645 份 LRC 唱词按 9 个分类整理，统一元信息格式，并同步托管在多个代码平台。</p>
+            <a href="https://github.com/xlgp/opera-lyrics" target="_blank" rel="noopener noreferrer">浏览唱词库 <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </li>
+          <li class="eco-step">
+            <div class="eco-step-top">
+              <span class="step-no">03</span>
+              <span class="step-phase">发送</span>
+            </div>
+            <h3>戏曲字幕 App</h3>
+            <p>面向戏曲直播的自动发送字幕软件，适配抖音、微信视频号等平台，支持 Android 与鸿蒙 3.0。</p>
+            <a href="https://xiquzimu-doc.pages.dev/download" target="_blank" rel="noopener noreferrer">下载 App <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </li>
+          <li class="eco-step">
+            <div class="eco-step-top">
+              <span class="step-no">04</span>
+              <span class="step-phase">呈现</span>
+            </div>
+            <h3>插件与服务中心</h3>
+            <p>用「幕」插件在网页视频上提取唱词时间；服务中心提供下载、常见问题与制作入口。</p>
+            <a href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer">访问服务中心 <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </li>
+        </ol>
+
+        <div class="eco-bottom">
+          <div class="eco-chart" data-reveal>
+            <div class="eco-chart-head">
+              <strong>唱词库构成</strong>
+              <span>645 份 LRC · 按分类</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">黄梅戏</span>
+              <span class="bar-track"><i style="--w: 82.3%; --d: 0ms"></i></span>
+              <span class="bar-num">531</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">歌曲</span>
+              <span class="bar-track"><i style="--w: 11.3%; --d: 110ms"></i></span>
+              <span class="bar-num">73</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">黄梅歌</span>
+              <span class="bar-track"><i style="--w: 4.1%; --d: 220ms"></i></span>
+              <span class="bar-num">26</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">其余</span>
+              <span class="bar-track"><i style="--w: 2.3%; --d: 330ms"></i></span>
+              <span class="bar-num">15</span>
+            </div>
+            <p class="eco-chart-note">覆盖黄梅戏、越剧、京剧、歌曲、黄梅歌、小曲、当涂民歌、花鼓戏、锡剧 9 个分类，另含 1 份 all.lrc 汇总文件。</p>
+          </div>
+
+          <div class="eco-cta" data-reveal style="--delay: 100ms">
+            <span class="eco-cta-label">XIQUZIMU SERVICE CENTER</span>
+            <h3 class="eco-cta-title"><img src="assets/xiquzimu-logo.png" alt="" width="36" height="36">戏曲字幕服务中心</h3>
+            <p>下载最新版 App，查看使用说明与常见问题，或从唱词制作工具开始，亲手整理一段喜欢的戏。</p>
+            <div class="eco-cta-actions">
+              <a class="btn btn-paper" href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer">访问 xiquzimu-doc.pages.dev <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a class="btn btn-outline-light" href="https://xiquzimu-doc.pages.dev/download" target="_blank" rel="noopener noreferrer">下载 App</a>
+            </div>
+            <p class="eco-cta-platforms">Android · HarmonyOS 3.0 · 抖音 · 微信视频号</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <div>
+            <p class="section-kicker"><span>03</span> ABOUT</p>
+            <h2 class="section-title" id="about-title">关于我</h2>
+          </div>
+          <p class="section-intro">写代码是兴趣，也是把想法落到实处的办法。这里的项目大多围绕两条线：浏览器里的日常体验，和戏曲的数字化表达。</p>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-main" data-reveal>
+            <h3 class="about-lede">你好，我是<span>心灵的孤僻</span>，网上常用的 ID 是 <span>xlgp</span>。</h3>
+            <p>一条线在浏览器里：把新标签页做得安静一点，让视频可以多屏、顺手地快进快退，也把抓到的流地址直接放进播放器。另一条线在戏曲里：让唱词可以被制作、被整理、被自动发送，让更多人在直播间和视频页里看懂一出戏。</p>
+            <p>这些项目有的已经更新了很多个版本，有的还在慢慢打磨。如果它们刚好解决了你的问题，欢迎在 GitHub 或 Gitee 点个 Star，或者把戏曲字幕推荐给身边唱戏、听戏的朋友。</p>
+            <p class="about-sign">XLGP · 心灵的孤僻</p>
+          </div>
+
+          <aside class="about-side" aria-label="常用工具与联系渠道">
+            <div class="about-card" data-reveal>
+              <span class="about-card-label">常用工具</span>
+              <div class="skill-cloud">
+                <span>Chrome Extension MV3</span>
+                <span>JavaScript</span>
+                <span>Vue 3</span>
+                <span>TypeScript</span>
+                <span>Vite</span>
+                <span>Element Plus</span>
+                <span>Vant</span>
+                <span>hls.js</span>
+                <span>DPlayer</span>
+                <span>Canvas</span>
+                <span>Android</span>
+                <span>LRC</span>
+              </div>
+            </div>
+
+            <div class="about-card" data-reveal style="--delay: 90ms">
+              <span class="about-card-label">找到我</span>
+              <div class="social-list">
+                <a class="social-row" href="https://github.com/xlgp" target="_blank" rel="noopener noreferrer">
+                  <span class="social-mark" aria-hidden="true"><img src="https://github.githubassets.com/favicons/favicon.svg" alt="" width="38" height="38"></span>
+                  <span class="social-text"><strong>GitHub</strong><small>github.com/xlgp</small></span>
+                  <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+                <a class="social-row" href="https://gitee.com/xlgp" target="_blank" rel="noopener noreferrer">
+                  <span class="social-mark" aria-hidden="true"><img src="https://gitee.com/favicon.ico" alt="" width="38" height="38"></span>
+                  <span class="social-text"><strong>Gitee</strong><small>gitee.com/xlgp</small></span>
+                  <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+                <a class="social-row" href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer">
+                  <span class="social-mark opera" aria-hidden="true"><img src="assets/xiquzimu-logo.png" alt="" width="38" height="38"></span>
+                  <span class="social-text"><strong>戏曲字幕服务中心</strong><small>xiquzimu-doc.pages.dev</small></span>
+                  <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="footer-brand" href="#top" aria-label="回到顶部">
+          <span class="brand-name">xlgp</span>
+          <span class="brand-seal" aria-hidden="true">孤</span>
+        </a>
+        <p class="footer-motto">把细碎的问题，做成趁手的工具。</p>
+        <a class="back-top" href="#top">回到顶部 <svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 心灵的孤僻 · xlgp</span>
+        <div class="footer-links">
+          <a href="https://github.com/xlgp" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://gitee.com/xlgp" target="_blank" rel="noopener noreferrer">Gitee</a>
+          <a href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer">戏曲字幕</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
