@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>心灵的孤僻 · xlgp — 把细碎的问题，做成趁手的工具</title>
-  <meta name="description" content="xlgp（心灵的孤僻）的个人作品集：戏曲字幕、闲窗、M3U8 抓取助手、戏曲字幕唱词制作、视频事件处理器等开源项目。">
+  <meta name="description" content="xlgp（心灵的孤僻）的个人作品集：戏曲字幕、闲窗、M3U8 抓取助手、多屏视频播放器、戏曲字幕唱词制作、视频事件处理器等开源项目。">
   <meta name="author" content="xlgp">
   <meta name="theme-color" content="#f4efe6">
   <meta property="og:title" content="心灵的孤僻 · xlgp — 个人作品集">
@@ -83,6 +83,7 @@
       <a href="https://github.com/xlgp" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://gitee.com/xlgp" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer">戏曲字幕服务中心 <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      <a href="https://xlgp-player.pages.dev/" target="_blank" rel="noopener noreferrer">多屏视频播放器 <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
     </nav>
   </header>
 
@@ -206,11 +207,12 @@
 
         <div class="filter-row" data-reveal>
           <div class="filters" role="group" aria-label="按类别筛选项目">
-            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>7</span></button>
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>8</span></button>
             <button class="filter" type="button" data-filter="opera" aria-pressed="false">戏曲字幕 <span>4</span></button>
             <button class="filter" type="button" data-filter="browser" aria-pressed="false">浏览器扩展 <span>4</span></button>
+            <button class="filter" type="button" data-filter="media" aria-pressed="false">音视频 <span>1</span></button>
           </div>
-          <p class="filter-result" id="filterResult" aria-live="polite">显示 7 个项目</p>
+          <p class="filter-result" id="filterResult" aria-live="polite">显示 8 个项目</p>
         </div>
 
         <div class="project-grid" id="projectGrid">
@@ -245,7 +247,7 @@
             </div>
             <div class="project-body">
               <div class="project-top">
-                <span class="project-index">01 / 07</span>
+                <span class="project-index">01 / 08</span>
                 <div class="project-tags">
                   <span class="tag tag--opera">戏曲字幕</span>
                   <span class="tag">Android · 直播工具</span>
@@ -292,7 +294,7 @@
             </div>
             <div class="project-body">
               <div class="project-top">
-                <span class="project-index">02 / 07</span>
+                <span class="project-index">02 / 08</span>
                 <div class="project-tags">
                   <span class="tag tag--browser">浏览器扩展</span>
                   <span class="tag">Chrome MV3</span>
@@ -342,7 +344,7 @@
             </div>
             <div class="project-body">
               <div class="project-top">
-                <span class="project-index">03 / 07</span>
+                <span class="project-index">03 / 08</span>
                 <div class="project-tags">
                   <span class="tag tag--browser">浏览器扩展</span>
                   <span class="tag">m3u8-extensions</span>
@@ -397,7 +399,7 @@
             </div>
             <div class="project-body">
               <div class="project-top">
-                <span class="project-index">04 / 07</span>
+                <span class="project-index">04 / 08</span>
                 <div class="project-tags">
                   <span class="tag tag--opera">戏曲字幕</span>
                   <span class="tag">opera-lyrics-builder</span>
@@ -463,7 +465,7 @@
             </div>
             <div class="project-body">
               <div class="project-top">
-                <span class="project-index">05 / 07</span>
+                <span class="project-index">05 / 08</span>
                 <div class="project-tags">
                   <span class="tag tag--opera">戏曲字幕</span>
                   <span class="tag tag--browser">浏览器扩展</span>
@@ -520,7 +522,7 @@
             </div>
             <div class="project-body">
               <div class="project-top">
-                <span class="project-index">06 / 07</span>
+                <span class="project-index">06 / 08</span>
                 <div class="project-tags">
                   <span class="tag tag--opera">戏曲字幕</span>
                   <span class="tag">opera-lyrics</span>
@@ -562,7 +564,7 @@
             </div>
             <div class="project-body">
               <div class="project-top">
-                <span class="project-index">07 / 07</span>
+                <span class="project-index">07 / 08</span>
                 <div class="project-tags">
                   <span class="tag tag--browser">浏览器扩展</span>
                   <span class="tag">webvideoextensions</span>
@@ -578,6 +580,54 @@
               </div>
               <div class="project-links">
                 <a class="link-primary" href="https://gitee.com/xlgp/webvideoextensions" target="_blank" rel="noopener noreferrer">Gitee 源码 <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 多屏视频播放器 -->
+          <article class="project project--feature" data-categories="media" data-reveal>
+            <div class="project-visual visual-player" aria-hidden="true">
+              <div class="player-stage">
+                <div class="player-tile pt-main">
+                  <span class="pt-src">master.m3u8</span>
+                  <span class="pt-play"><svg class="ico"><use href="#i-play"/></svg></span>
+                  <span class="pt-progress"><i></i></span>
+                </div>
+                <div class="player-tile pt-portrait">
+                  <span class="pt-play sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                  <span class="pt-kind">竖屏</span>
+                </div>
+                <div class="player-tile pt-small">
+                  <span class="pt-play sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                  <span class="pt-kind">横屏</span>
+                </div>
+              </div>
+              <span class="player-chip"><i></i>同时播放 4 路</span>
+              <div class="player-float">
+                <span class="pf-btn">＋ 横屏</span>
+                <span class="pf-btn">＋ 竖屏</span>
+              </div>
+              <span class="player-caption">PLAYER · 多屏流媒体播放器</span>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-index">08 / 08</span>
+                <div class="project-tags">
+                  <span class="tag tag--media">音视频</span>
+                  <span class="tag">在线播放器</span>
+                </div>
+              </div>
+              <h3>多屏视频播放器 <small>player</small></h3>
+              <p class="project-desc">一个独立于扩展、可直接在浏览器里打开的多屏流媒体播放器。输入 M3U8 地址即可同时播放多路直播或点播流，支持拖拽、缩放与横竖屏混排，让多场比赛、多个机位或一段直播与回放放在同一块屏幕里。</p>
+              <ul class="project-points">
+                <li>基于 gridstack 的 √2 栅格布局，播放区可自由拖拽、缩放与切换横竖屏，新增时自动落在最大空余区域</li>
+                <li>内置 hls.js 与 DPlayer，按可见性与内存压力调度并发路数，超出配额自动暂停并保留最后一帧</li>
+                <li>自动识别视频横竖方向，支持视频画面取帧模糊作为背景，也可作为 M3U8 抓取助手的内置播放器</li>
+              </ul>
+              <div class="project-links">
+                <a class="link-primary" href="https://xlgp-player.pages.dev/" target="_blank" rel="noopener noreferrer">在线使用 <svg class="ico ico-ext" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://github.com/xlgp/m3u8-extensions" target="_blank" rel="noopener noreferrer">GitHub <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                <a class="link-quiet" href="https://gitee.com/xlgp/m3u8-extensions" target="_blank" rel="noopener noreferrer">Gitee <svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
               </div>
             </div>
           </article>
@@ -759,6 +809,7 @@
           <a href="https://github.com/xlgp" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://gitee.com/xlgp" target="_blank" rel="noopener noreferrer">Gitee</a>
           <a href="https://xiquzimu-doc.pages.dev/" target="_blank" rel="noopener noreferrer">戏曲字幕</a>
+          <a href="https://xlgp-player.pages.dev/" target="_blank" rel="noopener noreferrer">多屏播放器</a>
         </div>
       </div>
     </div>

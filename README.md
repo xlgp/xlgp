@@ -28,6 +28,7 @@
 | **戏曲字幕** | 面向戏曲直播的自动发送字幕软件。选择唱段后按时间自动发送唱词，适配抖音、抖音火山版、抖音极速版与微信视频号，支持 Android 与 HarmonyOS 3.0。 | [服务中心](https://xiquzimu-doc.pages.dev/) · [下载](https://xiquzimu-doc.pages.dev/download) |
 | **闲窗 xtab** | 静心向的 Chrome 新标签页：秒级时钟、实时天气、当日诗词、农历干支、昼夜天空与轮换壁纸。纯前端、原生 JavaScript、零构建的 MV3 扩展。 | [在线浏览](https://xlgptab.pages.dev/) · [GitHub](https://github.com/xlgp/xtab) · [Gitee](https://gitee.com/xlgp/xtab) |
 | **M3U8 抓取助手** | 自动捕获网页请求中的 M3U8 流地址，在内置 hls.js 与 DPlayer 的独立多屏播放器中直接播放，链接保存在本地，不经过第三方解析服务。 | [GitHub](https://github.com/xlgp/m3u8-extensions) · [Gitee](https://gitee.com/xlgp/m3u8-extensions) |
+| **多屏视频播放器** | 可直接在浏览器打开的纯前端多屏流媒体播放器：输入 M3U8 地址同时播放多路流，支持拖拽缩放、横竖屏混排、方向自适应与视频模糊背景，内置 hls.js 与 DPlayer。 | [在线使用](https://xlgp-player.pages.dev/) · [GitHub](https://github.com/xlgp/m3u8-extensions) · [Gitee](https://gitee.com/xlgp/m3u8-extensions) |
 | **戏曲字幕唱词制作** | 在浏览器里播放本地或网络音视频，跟着画面打时间点、录入唱词，生成带剧种、剧目、选段、版本、时差与关键词等元信息的 LRC，支持预览与一键复制。 | [在线使用](https://xlgp.github.io/opera-lyrics-builder/) · [GitHub](https://github.com/xlgp/opera-lyrics-builder) · [Gitee](https://gitee.com/xlgp/opera-lyrics-builder) |
 | **戏曲字幕提取插件** | Chrome 插件：在网页视频上边看边打轴，一键记录当前播放时间并整理为可复制的 LRC，可填写唱段元信息，也能回到某一行的时间点试听。 | [下载插件](https://gitee.com/xlgp/XiquZimuExtensions/releases) · [源码](https://gitee.com/xlgp/XiquZimuExtensions) |
 | **戏曲唱词库** | 以 LRC 格式整理保存的戏曲唱词库，覆盖 9 个分类、共 645 份唱词文件，统一记录剧种、剧目、版本、时差、关键词等元信息，多平台同步托管。 | [GitHub](https://github.com/xlgp/opera-lyrics) · [Gitee](https://gitee.com/xlgp/opera-lyrics) · [GitLab](https://gitlab.com/xlgp/opera-lyrics) |
@@ -62,7 +63,7 @@
 ### 页面内容
 
 - **首屏**：个人介绍、闲窗新标签页实时时钟预览、悬浮项目卡片与数据概览
-- **项目**：7 张项目卡片，支持按「全部 / 戏曲字幕 / 浏览器扩展」筛选
+- **项目**：8 张项目卡片，支持按「全部 / 戏曲字幕 / 浏览器扩展 / 音视频」筛选
 - **戏曲字幕生态**：四步工具链、唱词库构成柱状图与服务中心入口
 - **关于**：常用工具、GitHub / Gitee / 戏曲字幕服务中心
 - **其他**：深浅主题切换并记住选择、移动端菜单、实时时钟、滚动显现、回到顶部
@@ -116,5 +117,6 @@ python -m http.server 8080
 - **Gitee**：<https://gitee.com/xlgp>
 - **戏曲字幕服务中心**：<https://xiquzimu-doc.pages.dev/>
 - **闲窗在线浏览**：<https://xlgptab.pages.dev/>
+- **多屏视频播放器**：<https://xlgp-player.pages.dev/>
 
 如果这些项目刚好解决了你的问题，欢迎点个 Star，或者把戏曲字幕推荐给身边唱戏、听戏的朋友。
